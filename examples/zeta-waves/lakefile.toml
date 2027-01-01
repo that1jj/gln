@@ -1,0 +1,11 @@
+name = "zetaWaves"
+defaultTargets = ["ZetaWaves"]
+packagesDir = "../../.lake/packages"
+
+[[require]]
+name = "gln"
+path = "../.."
+
+[[lean_lib]]
+name = "ZetaWaves"
+leanOptions = [{name = "autoImplicit", value = false}]
