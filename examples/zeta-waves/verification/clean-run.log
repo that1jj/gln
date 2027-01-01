@@ -1,0 +1,69 @@
+A bare Ubuntu 24.04 LTS: 4 cores, 16 GB of memory, git version 2.43.0, bubblewrap 0.9.0, no Lean, 0 files in the home folder
+01 January 2027, 05:53:16 UTC
++ curl -sSfL https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
++ tar xz -C /tmp
++ /tmp/elan-init -y --default-toolchain none
++ git clone --quiet --single-branch --branch claude/friendly-ptolemy-hljuer https://github.com/that1jj/gln.git gln
++ gln/examples/zeta-waves/verify.sh
+
+== Versions (05:53:33)
+warning: could not check for elan self-update: failed to fetch https://github.com/leanprover/elan/releases/latest: HTTP status 403
+info: downloading https://releases.lean-lang.org/lean4/v4.34.1/lean-4.34.1-linux.tar.zst
+info: installing /home/tester/.elan/toolchains/leanprover--lean4---v4.34.1
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+this repository aa9df547594b4b2918f34d086c18219d47816454, 0 files changed or added
+
+== Get Mathlib, already compiled (05:54:02)
+
+== Build: about 17 minutes on 4 cores, with progress in .lake/verify/build.log (05:55:15)
+Build completed successfully (9584 jobs).
+
+== What the theorems rest on (06:11:38)
+files used from this repository: 649
+'GaussianFoundations.Main.riemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWaves.wave_limit_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWaves.wave_limit_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWaves.wave_peak_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWaves.wave_no_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWaves.wave_ripple_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaWaves.wave_ripples' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Get the checkers (06:11:42)
+warning: could not check for elan self-update: failed to fetch https://github.com/leanprover/elan/releases/latest: HTTP status 403
+info: downloading https://releases.lean-lang.org/lean4/v4.37.1/lean-4.37.1-linux.tar.zst
+info: installing /home/tester/.elan/toolchains/leanprover--lean4---v4.37.1
+
+== Export the theorems with everything they use (06:12:15)
+399M	./ZetaWaves.Challenge.ndjson
+1.3G	./ZetaWaves.ndjson
+
+== Compare the statements, check the axioms, and replay the proofs in six checker programs (06:13:27)
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: stats: phases: parse 2.5s (index 0.0s), check 26.3s
+con-leche: stats: check pool: 26.379s wall, 4 workers, 111679 records, busy 105.378s (99.8%); tail 0.029s after the last start, 4 busy then, 0.045s worker-time in it (38.3%)
+con-leche: stats: peak RSS 1.21 GiB
+con-leche: accepted 111679 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 111679 declarations (--verified)
+con-ron kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 1599
+[anonymous]:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 1765
+[anonymous]:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 1573
+[anonymous]:thmDecl GaussianFoundations.Sheaf.err_le._proof_1_2: lean4lean took 1140
+[anonymous]:thmDecl GaussianFoundations.Theta.Test.exists_near: lean4lean took 1753
+[anonymous]:thmDecl GaussianFoundations.Cube.InfiniteSiteLimit.exists_initialGateStructure: lean4lean took 7775
+checked 111676 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+== PASS (06:30:05)
+exit 0, 36 minutes 49 seconds in all

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ZetaWaves.Challenge",
+  "solution_module": "ZetaWaves",
+  "theorem_names": [
+    "GaussianFoundations.Main.riemann",
+    "ZetaWaves.wave_limit_prime_power",
+    "ZetaWaves.wave_limit_other",
+    "ZetaWaves.wave_peak_shape",
+    "ZetaWaves.wave_no_peak",
+    "ZetaWaves.wave_ripple_height",
+    "ZetaWaves.wave_ripples"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
