@@ -49,14 +49,14 @@ On Linux, with git, curl, which and [elan](https://github.com/leanprover/elan), 
 examples/zeta-waves/verify.sh
 ```
 
-[`verify.sh`](verify.sh) fetches the compiled Mathlib, builds the 649 files and this example, prints the
-axioms, exports the seven theorems with everything they use, and hands that to `lake comparator` from
-Lean 4.37.1. That compares the statements with the challenge file, allows only the three standard
-axioms, and replays every proof the theorems rest on, Mathlib's included, in six checker programs: Lean's
-own kernel in two builds, lean4lean (derived from that kernel), nanoda, con-leche, and con-ron (con-leche
-in Rust). Where bubblewrap works, the checkers run in a sandbox; where it doesn't, they run without one
-and Lake prints a warning. The whole thing takes about 40 minutes on 4 cores, and only a run that ends in
-PASS has passed.
+[`verify.sh`](verify.sh) fetches the compiled Mathlib, builds the 649 files and this example, and prints
+the axioms. Then it downloads Lean 4.37.1 for its `lake comparator`, builds lean4lean from its source,
+exports the seven theorems with everything they use, and hands them to the comparator. That compares the
+statements with the challenge file, allows only the three standard axioms, and replays every proof the
+theorems rest on, Mathlib's included, in six checker programs: Lean's own kernel in two builds, lean4lean
+(derived from that kernel), nanoda, con-leche, and con-ron (con-leche in Rust). Where bubblewrap works,
+the checkers run in a sandbox; where it doesn't, they run without one and Lake prints a warning. The whole
+thing takes about 37 minutes on 4 cores, and only a run that ends in PASS has passed.
 
 The script builds and exports both sides itself, and all six programs read the same export. So it guards
 against mistakes, not against code written to deceive.
@@ -82,7 +82,7 @@ rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
 
 | Part | Whose it is |
 | --- | --- |
-| The Riemann hypothesis, `GaussianFoundations.Main.riemann` | The anonymous authors of this repository. Nothing here adds to their proof. |
+| The Riemann hypothesis, `GaussianFoundations.Main.riemann` | The anonymous author or authors of this repository. Nothing here adds to their proof. |
 | ζ, its basic theory, and the statement `RiemannHypothesis` | [Mathlib](https://github.com/leanprover-community/mathlib4) and its authors. |
 | The mathematics of the limits | Known. That the primes show up in sums over the zeros goes back to Riemann (1859), and the limit at a fixed x to Landau (1911). The shape beside a prime power is in print for the sum without the weight (Ford and Zaharescu 2005, Lemma 1). The weight averages that sum over the cutoff, with x held fixed, and the shape and the ripples here follow in a few lines. We claim nothing new. |
 | The Lean proof from `RiemannHypothesis` to the limits, and this text | This example. Derek Betances started and directed the work; Claude, an AI assistant, wrote it. |
@@ -97,7 +97,8 @@ rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
 - It says nothing about how fast the limits are reached, or about many x at once, so it isn't a way to
   find primes.
 - It says nothing about the other theorems of this repository. Some are in the 649 files and get compiled
-  with them, but they aren't compared or replayed. The rest of the repository isn't built.
+  with them, but they aren't compared, and only those that the proof rests on are replayed. The rest of
+  the repository isn't built.
 
 ## How the proof goes
 
