@@ -1,0 +1,38 @@
+01 January 2027, 06:30:23 UTC
+In the same place as clean-run.log, after that run, at commit aa9df547594b4b2918f34d086c18219d47816454.
+Changed or added since: ?? .lake/
+?? examples/zeta-waves/verification/
++ examples/zeta-waves/verification/rejected.sh
+1. A proof left out
+   now reads: sorry
+   lean: exit 0
+   comparator: error: Illegal axiom detected: 'sorryAx'
+   comparator: exit 1
+2. The Riemann hypothesis taken from a new axiom
+   now reads: axiom cheat : RiemannHypothesis
+   now reads: wave_tendsto_zero cheat hx hq c
+   lean: exit 0
+   comparator: error: Illegal axiom detected: 'ZetaWaves.cheat'
+   comparator: exit 1
+3. Another statement, with its proof left out. The statements are compared first.
+   now reads: theorem wave_no_peak {x : ℝ} (hx : 2 < x) (hq : ∀ q : ℕ, IsPrimePow q → (q:ℝ) ≠ x) (c : ℝ) :
+   now reads: sorry
+   lean: exit 0
+   comparator: error: Challenge and solution theorem statement do not match: 'ZetaWaves.wave_no_peak'
+   comparator: exit 1
+4. Another theorem's proof for the Riemann hypothesis
+   line 23790347 of 24321864
+   {"thm":{"all":[748179],"levelParams":[],"name":748179,"type":10988636,"value":22927370}}
+   {"thm":{"all":[748179],"levelParams":[],"name":748179,"type":10988636,"value":22927364}}
+   comparator: Lean paranoid kernel rejected the solution
+   comparator: con-leche: invalid: type mismatch in theorem GaussianFoundations.Main.riemann [at theorem GaussianFoundations.Main.riemann, fold p
+   comparator: con-leche kernel rejected the solution
+   comparator: con-ron: rejected: type mismatch in theorem [at theorem GaussianFoundations.Main.riemann, fold position 109504] (--verified) t=23.
+   comparator: con-ron kernel rejected the solution
+   comparator: lean4lean kernel rejected the solution
+   comparator: assertion failed: self.def_eq(u, v)
+   comparator: nanoda kernel rejected the solution
+   comparator: Lean default kernel rejected the solution
+   comparator: exit 1
+PASS: all four were refused
+exit 0, 19 minutes 18 seconds in all
